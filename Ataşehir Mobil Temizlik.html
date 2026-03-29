@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<!-- saved from url=(0057)file:///C:/Users/abdul/Downloads/atasehir-temizlik_1.html -->
+<html lang="tr"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ataşehir Mobil Temizlik</title>
+  <link href="./Ataşehir Mobil Temizlik_files/css2" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --sky: #0ea5e9;
+      --sky-dark: #0284c7;
+      --foam: #e0f2fe;
+      --ink: #0c1a2e;
+      --slate: #475569;
+      --white: #ffffff;
+      --accent: #f0f9ff;
+      --bubble: #bae6fd;
+      --gold: #fbbf24;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--white);
+      color: var(--ink);
+      overflow-x: hidden;
+    }
+
+    /* ── HERO ───────────────────────────── */
+    .hero {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #0c1a2e 0%, #0a3a5c 55%, #0ea5e9 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 60px 24px 80px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* animated bubble background */
+    .bubbles {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .bubble {
+      position: absolute;
+      border-radius: 50%;
+      opacity: 0.12;
+      animation: rise linear infinite;
+    }
+    @keyframes rise {
+      0%   { transform: translateY(110vh) scale(1); opacity: 0.12; }
+      100% { transform: translateY(-20vh)  scale(1.4); opacity: 0; }
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(14,165,233,0.25);
+      border: 1px solid rgba(14,165,233,0.5);
+      color: var(--bubble);
+      font-size: .75rem;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      padding: 6px 18px;
+      border-radius: 999px;
+      margin-bottom: 28px;
+      animation: fadeUp .7s ease both;
+    }
+
+    .hero h1 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(3.2rem, 10vw, 7rem);
+      line-height: 1;
+      color: var(--white);
+      letter-spacing: .04em;
+      animation: fadeUp .8s .1s ease both;
+    }
+    .hero h1 span { color: var(--sky); }
+
+    .hero-sub {
+      margin-top: 20px;
+      font-size: clamp(1rem, 2.5vw, 1.3rem);
+      color: rgba(255,255,255,0.7);
+      max-width: 540px;
+      line-height: 1.6;
+      animation: fadeUp .8s .2s ease both;
+    }
+
+    .hero-cta {
+      margin-top: 44px;
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      justify-content: center;
+      animation: fadeUp .8s .35s ease both;
+    }
+
+    .btn-primary {
+      background: var(--sky);
+      color: var(--white);
+      border: none;
+      padding: 15px 34px;
+      border-radius: 999px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background .2s, transform .15s, box-shadow .2s;
+      box-shadow: 0 8px 28px rgba(14,165,233,0.5);
+    }
+    .btn-primary:hover { background: var(--sky-dark); transform: translateY(-2px); box-shadow: 0 12px 32px rgba(14,165,233,0.6); }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--white);
+      border: 1.5px solid rgba(255,255,255,0.4);
+      padding: 15px 34px;
+      border-radius: 999px;
+      font-size: 1rem;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background .2s, border-color .2s, transform .15s;
+    }
+    .btn-ghost:hover { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.7); transform: translateY(-2px); }
+
+    .scroll-hint {
+      position: absolute;
+      bottom: 32px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      color: rgba(255,255,255,0.45);
+      font-size: .75rem;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      animation: fadeUp .8s .6s ease both;
+    }
+    .scroll-hint .arrow {
+      width: 20px; height: 20px;
+      border-right: 2px solid rgba(255,255,255,0.45);
+      border-bottom: 2px solid rgba(255,255,255,0.45);
+      transform: rotate(45deg);
+      animation: bounce 1.4s infinite;
+    }
+    @keyframes bounce { 0%,100%{transform:rotate(45deg) translateY(0)} 50%{transform:rotate(45deg) translateY(5px)} }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── TRUST STRIP ────────────────────── */
+    .trust-strip {
+      background: var(--foam);
+      border-top: 1px solid var(--bubble);
+      border-bottom: 1px solid var(--bubble);
+      padding: 18px 24px;
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+      flex-wrap: wrap;
+    }
+    .trust-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: .9rem;
+      font-weight: 500;
+      color: var(--sky-dark);
+    }
+    .trust-item .icon { font-size: 1.1rem; }
+
+    /* ── SECTION SHARED ─────────────────── */
+    section { padding: 80px 24px; }
+    .container { max-width: 1100px; margin: 0 auto; }
+
+    .section-label {
+      display: inline-block;
+      background: var(--foam);
+      color: var(--sky-dark);
+      font-size: .7rem;
+      font-weight: 600;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+    .section-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2.2rem, 5vw, 3.5rem);
+      line-height: 1.05;
+      color: var(--ink);
+      letter-spacing: .03em;
+    }
+    .section-title span { color: var(--sky); }
+
+    /* ── SERVICES ───────────────────────── */
+    .services-section { background: var(--white); }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 28px;
+      margin-top: 52px;
+    }
+    .service-card {
+      background: var(--accent);
+      border: 1.5px solid var(--bubble);
+      border-radius: 24px;
+      padding: 40px 36px;
+      position: relative;
+      overflow: hidden;
+      transition: transform .25s, box-shadow .25s, border-color .25s;
+      cursor: default;
+    }
+    .service-card::before {
+      content: '';
+      position: absolute;
+      top: -60px; right: -60px;
+      width: 160px; height: 160px;
+      background: radial-gradient(circle, rgba(14,165,233,0.15) 0%, transparent 70%);
+      border-radius: 50%;
+      transition: transform .4s;
+    }
+    .service-card:hover { transform: translateY(-6px); box-shadow: 0 20px 50px rgba(14,165,233,0.15); border-color: var(--sky); }
+    .service-card:hover::before { transform: scale(1.4); }
+
+    .card-icon {
+      font-size: 2.8rem;
+      margin-bottom: 20px;
+      display: block;
+    }
+    .card-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.8rem;
+      letter-spacing: .03em;
+      color: var(--ink);
+      margin-bottom: 18px;
+    }
+    .card-items { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .card-items li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: .95rem;
+      color: var(--slate);
+    }
+    .card-items li::before {
+      content: '✓';
+      width: 22px; height: 22px;
+      background: var(--sky);
+      color: #fff;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: .7rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    /* ── PRICING ────────────────────────── */
+    .pricing-section { background: var(--ink); }
+    .pricing-section .section-title { color: var(--white); }
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 20px;
+      margin-top: 52px;
+    }
+    .price-card {
+      background: rgba(255,255,255,0.04);
+      border: 1.5px solid rgba(255,255,255,0.1);
+      border-radius: 20px;
+      padding: 36px 30px;
+      text-align: center;
+      transition: transform .25s, border-color .25s, background .25s;
+      position: relative;
+      overflow: hidden;
+    }
+    .price-card.featured {
+      background: var(--sky);
+      border-color: var(--sky);
+    }
+    .price-card.featured .price-amount,
+    .price-card.featured .price-label,
+    .price-card.featured .price-note { color: var(--white); }
+    .price-card:hover { transform: translateY(-5px); border-color: var(--sky); }
+    .price-card.featured:hover { background: var(--sky-dark); }
+
+    .price-emoji { font-size: 2.4rem; margin-bottom: 14px; }
+    .price-label {
+      font-size: .85rem;
+      font-weight: 500;
+      color: rgba(255,255,255,0.55);
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .price-amount {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2.8rem;
+      letter-spacing: .04em;
+      color: var(--white);
+      line-height: 1;
+    }
+    .price-note {
+      margin-top: 8px;
+      font-size: .8rem;
+      color: rgba(255,255,255,0.4);
+    }
+    .price-badge {
+      position: absolute;
+      top: 14px; right: 14px;
+      background: var(--gold);
+      color: var(--ink);
+      font-size: .65rem;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    /* ── DISCOUNT BANNER ────────────────── */
+    .discount-banner {
+      background: linear-gradient(90deg, #fbbf24, #f59e0b);
+      border-radius: 20px;
+      margin-top: 36px;
+      padding: 28px 36px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .discount-text {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.6rem;
+      color: var(--ink);
+      letter-spacing: .04em;
+    }
+    .discount-sub { font-size: .9rem; color: rgba(12,26,46,0.7); margin-top: 4px; }
+    .btn-dark {
+      background: var(--ink);
+      color: var(--white);
+      border: none;
+      padding: 13px 30px;
+      border-radius: 999px;
+      font-size: .95rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background .2s, transform .15s;
+      white-space: nowrap;
+    }
+    .btn-dark:hover { background: #1e3a5f; transform: translateY(-2px); }
+
+    /* ── WHY US ─────────────────────────── */
+    .why-section { background: var(--white); }
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 24px;
+      margin-top: 52px;
+    }
+    .why-card {
+      text-align: center;
+      padding: 36px 20px;
+      border-radius: 20px;
+      border: 1.5px solid var(--bubble);
+      transition: transform .2s, box-shadow .2s, border-color .2s;
+    }
+    .why-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(14,165,233,0.12); border-color: var(--sky); }
+    .why-icon { font-size: 2.4rem; margin-bottom: 14px; }
+    .why-title { font-weight: 600; font-size: 1rem; margin-bottom: 6px; color: var(--ink); }
+    .why-desc { font-size: .85rem; color: var(--slate); line-height: 1.5; }
+
+    /* ── AREA ───────────────────────────── */
+    .area-section {
+      background: linear-gradient(135deg, #e0f2fe 0%, #f0f9ff 100%);
+      text-align: center;
+    }
+    .area-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--white);
+      border: 1.5px solid var(--bubble);
+      border-radius: 999px;
+      padding: 12px 28px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--sky-dark);
+      margin-top: 28px;
+      box-shadow: 0 4px 16px rgba(14,165,233,0.12);
+    }
+
+    /* ── CONTACT ────────────────────────── */
+    .contact-section {
+      background: var(--ink);
+      text-align: center;
+    }
+    .contact-section .section-title { color: var(--white); }
+    .contact-section .section-label { background: rgba(14,165,233,0.2); color: var(--sky); }
+
+    .contact-card {
+      background: rgba(255,255,255,0.05);
+      border: 1.5px solid rgba(255,255,255,0.1);
+      border-radius: 24px;
+      padding: 52px 40px;
+      max-width: 560px;
+      margin: 44px auto 0;
+    }
+    .phone-number {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2rem, 6vw, 3.2rem);
+      letter-spacing: .08em;
+      color: var(--sky);
+      display: block;
+      margin-bottom: 8px;
+    }
+    .contact-hint { font-size: .9rem; color: rgba(255,255,255,0.45); margin-bottom: 32px; }
+
+    .btn-whatsapp {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--sky);
+      color: #fff;
+      border: none;
+      padding: 15px 36px;
+      border-radius: 999px;
+      font-size: 1.05rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background .2s, transform .15s, box-shadow .2s;
+      box-shadow: 0 8px 28px rgba(14,165,233,0.4);
+    }
+    .btn-whatsapp:hover { background: var(--sky-dark); transform: translateY(-2px); box-shadow: 0 12px 32px rgba(14,165,233,0.5); }
+    .btn-whatsapp svg { width: 22px; height: 22px; fill: #fff; }
+
+    /* ── FOOTER ─────────────────────────── */
+    footer {
+      background: #07111f;
+      color: rgba(255,255,255,0.3);
+      text-align: center;
+      padding: 24px;
+      font-size: .8rem;
+    }
+
+    /* ── FLOATING CTA ───────────────────── */
+    .floating-cta {
+      position: fixed;
+      bottom: 28px;
+      right: 28px;
+      z-index: 999;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--sky);
+      color: #fff;
+      border-radius: 999px;
+      padding: 14px 22px;
+      font-weight: 600;
+      font-size: .9rem;
+      text-decoration: none;
+      box-shadow: 0 8px 28px rgba(14,165,233,0.5);
+      animation: fadeUp .8s 1s ease both;
+      transition: background .2s, transform .15s;
+    }
+    .floating-cta:hover { background: var(--sky-dark); transform: translateY(-3px); }
+    .floating-cta .pulse {
+      width: 10px; height: 10px;
+      background: #fff;
+      border-radius: 50%;
+      position: relative;
+    }
+    .floating-cta .pulse::after {
+      content: '';
+      position: absolute;
+      inset: -4px;
+      border-radius: 50%;
+      border: 2px solid rgba(255,255,255,0.6);
+      animation: ping 1.4s infinite;
+    }
+    @keyframes ping { 0%{transform:scale(1);opacity:1} 100%{transform:scale(2.2);opacity:0} }
+
+    /* ── RESPONSIVE ─────────────────────── */
+    @media(max-width: 600px) {
+      .trust-strip { gap: 18px; }
+      .contact-card { padding: 36px 24px; }
+      .discount-banner { flex-direction: column; text-align: center; }
+      .floating-cta span.label { display: none; }
+      .floating-cta { padding: 14px 16px; border-radius: 50%; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- FLOATING CALL BUTTON -->
+<a class="floating-cta" href="tel:+905411221440">
+  <div class="pulse"></div>
+  <span class="label">Hemen Ara</span>
+  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" style="width:20px;height:20px;fill:#fff"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.58a1 1 0 0 1-.25 1.01l-2.2 2.2z"></path></svg>
+</a>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="bubbles" id="bubbles"><div class="bubble" style="width: 41.2638px; height: 41.2638px; left: 33.756%; bottom: -29.669%; background: rgb(56, 189, 248); animation-duration: 10.3384s; animation-delay: 3.12199s;"></div><div class="bubble" style="width: 84.5281px; height: 84.5281px; left: 17.7357%; bottom: -17.8352%; background: rgb(14, 165, 233); animation-duration: 12.2943s; animation-delay: 1.97319s;"></div><div class="bubble" style="width: 21.1691px; height: 21.1691px; left: 16.9933%; bottom: -24.6172%; background: rgb(255, 255, 255); animation-duration: 9.82516s; animation-delay: 4.23465s;"></div><div class="bubble" style="width: 27.0596px; height: 27.0596px; left: 88.7021%; bottom: -11.5761%; background: rgb(255, 255, 255); animation-duration: 12.0394s; animation-delay: 9.39307s;"></div><div class="bubble" style="width: 92.5985px; height: 92.5985px; left: 10.9961%; bottom: -12.0024%; background: rgb(255, 255, 255); animation-duration: 16.7409s; animation-delay: 6.89186s;"></div><div class="bubble" style="width: 46.1442px; height: 46.1442px; left: 43.1583%; bottom: -11.9396%; background: rgb(14, 165, 233); animation-duration: 9.69072s; animation-delay: 3.2824s;"></div><div class="bubble" style="width: 81.2722px; height: 81.2722px; left: 59.3499%; bottom: -28.672%; background: rgb(186, 230, 253); animation-duration: 15.3499s; animation-delay: 0.860295s;"></div><div class="bubble" style="width: 65.9255px; height: 65.9255px; left: 78.5208%; bottom: -18.2246%; background: rgb(255, 255, 255); animation-duration: 8.07053s; animation-delay: 3.64292s;"></div><div class="bubble" style="width: 69.0127px; height: 69.0127px; left: 24.6596%; bottom: -22.8914%; background: rgb(56, 189, 248); animation-duration: 13.7088s; animation-delay: 1.11735s;"></div><div class="bubble" style="width: 33.8776px; height: 33.8776px; left: 18.2983%; bottom: -16.0032%; background: rgb(56, 189, 248); animation-duration: 8.58328s; animation-delay: 7.56074s;"></div><div class="bubble" style="width: 101.603px; height: 101.603px; left: 10.7291%; bottom: -16.0963%; background: rgb(14, 165, 233); animation-duration: 18.7063s; animation-delay: 0.338879s;"></div><div class="bubble" style="width: 36.0706px; height: 36.0706px; left: 15.0762%; bottom: -10.7205%; background: rgb(56, 189, 248); animation-duration: 15.7342s; animation-delay: 4.58961s;"></div><div class="bubble" style="width: 114.221px; height: 114.221px; left: 36.8076%; bottom: -25.6953%; background: rgb(14, 165, 233); animation-duration: 12.739s; animation-delay: 6.38146s;"></div><div class="bubble" style="width: 60.3236px; height: 60.3236px; left: 39.5723%; bottom: -21.3837%; background: rgb(56, 189, 248); animation-duration: 19.9791s; animation-delay: 7.89406s;"></div><div class="bubble" style="width: 104.107px; height: 104.107px; left: 85.3838%; bottom: -13.8162%; background: rgb(14, 165, 233); animation-duration: 8.95448s; animation-delay: 5.77459s;"></div><div class="bubble" style="width: 88.683px; height: 88.683px; left: 53.9252%; bottom: -18.6442%; background: rgb(186, 230, 253); animation-duration: 11.8128s; animation-delay: 1.3232s;"></div><div class="bubble" style="width: 96.5223px; height: 96.5223px; left: 3.70773%; bottom: -22.7065%; background: rgb(56, 189, 248); animation-duration: 11.1301s; animation-delay: 5.46259s;"></div><div class="bubble" style="width: 82.3614px; height: 82.3614px; left: 0.351439%; bottom: -21.7923%; background: rgb(255, 255, 255); animation-duration: 13.5127s; animation-delay: 3.59042s;"></div><div class="bubble" style="width: 41.5125px; height: 41.5125px; left: 73.2653%; bottom: -18.3297%; background: rgb(56, 189, 248); animation-duration: 18.045s; animation-delay: 0.261843s;"></div><div class="bubble" style="width: 63.7774px; height: 63.7774px; left: 39.1883%; bottom: -21.3487%; background: rgb(56, 189, 248); animation-duration: 12.3728s; animation-delay: 3.86208s;"></div><div class="bubble" style="width: 36.0642px; height: 36.0642px; left: 83.5433%; bottom: -19.232%; background: rgb(255, 255, 255); animation-duration: 12.9279s; animation-delay: 7.93084s;"></div><div class="bubble" style="width: 68.1743px; height: 68.1743px; left: 17.8249%; bottom: -10.3281%; background: rgb(255, 255, 255); animation-duration: 18.2566s; animation-delay: 7.49855s;"></div></div>
+  <div class="hero-badge">📍 Ataşehir &amp; Çevresi · Mobil Hizmet</div>
+  <h1>Ataşehir<br><span>Mobil</span><br>Temizlik</h1>
+  <p class="hero-sub">Araç ve ev temizliği — kapınıza geliyoruz. Uygun fiyat, kaliteli iş, hızlı randevu.</p>
+  <div class="hero-cta">
+    <a class="btn-primary" href="tel:+905411221440">Hemen Ara</a>
+    <a class="btn-ghost" href="file:///C:/Users/abdul/Downloads/atasehir-temizlik_1.html#hizmetler">Hizmetleri Gör</a>
+  </div>
+  <div class="scroll-hint">
+    <span>Keşfet</span>
+    <div class="arrow"></div>
+  </div>
+</section>
+
+<!-- TRUST STRIP -->
+<div class="trust-strip">
+  <div class="trust-item"><span class="icon">⚡</span>Hızlı Randevu</div>
+  <div class="trust-item"><span class="icon">🏠</span>Yerinde Hizmet</div>
+  <div class="trust-item"><span class="icon">💰</span>Uygun Fiyat</div>
+  <div class="trust-item"><span class="icon">✨</span>Titiz Çalışma</div>
+  <div class="trust-item"><span class="icon">🎁</span>İlk Müşteriye İndirim</div>
+</div>
+
+<!-- SERVICES -->
+<section class="services-section" id="hizmetler">
+  <div class="container">
+    <div class="section-label">Hizmetlerimiz</div>
+    <h2 class="section-title">Ne <span>yapıyoruz?</span></h2>
+    <div class="services-grid">
+
+      <div class="service-card" style="opacity: 1; transform: translateY(0px); transition: opacity 0.5s, transform 0.5s, box-shadow 0.25s, border-color 0.25s;">
+        <span class="card-icon">🚗</span>
+        <div class="card-title">Araç Temizliği</div>
+        <ul class="card-items">
+          <li>Dış Yıkama</li>
+          <li>İç Temizlik (Vakum + Silme)</li>
+          <li>Komple Araç Temizliği</li>
+          <li>Hızlı &amp; Yerinde Hizmet</li>
+        </ul>
+      </div>
+
+      <div class="service-card" style="opacity: 1; transform: translateY(0px); transition: opacity 0.5s, transform 0.5s, box-shadow 0.25s, border-color 0.25s;">
+        <span class="card-icon">🏠</span>
+        <div class="card-title">Ev Temizliği</div>
+        <ul class="card-items">
+          <li>Oda Temizliği</li>
+          <li>Mutfak Temizliği</li>
+          <li>Banyo Temizliği</li>
+          <li>Genel Ev Düzeni</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing-section" id="fiyatlar">
+  <div class="container">
+    <div class="section-label" style="background:rgba(14,165,233,0.2);color:var(--sky)">Fiyat Listesi</div>
+    <h2 class="section-title">Şeffaf <span>Fiyatlar</span></h2>
+
+    <div class="pricing-grid">
+      <div class="price-card" style="opacity: 0; transform: translateY(30px); transition: opacity 0.5s, transform 0.5s, box-shadow 0.25s, border-color 0.25s;">
+        <div class="price-emoji">🚿</div>
+        <div class="price-label">Araç Dış Yıkama</div>
+        <div class="price-amount">₺150<span style="font-size:1.2rem">+</span></div>
+        <div class="price-note">Araç tipine göre değişir</div>
+      </div>
+      <div class="price-card featured" style="opacity: 0; transform: translateY(30px); transition: opacity 0.5s, transform 0.5s, box-shadow 0.25s, border-color 0.25s;">
+        <div class="price-badge">⭐ Popüler</div>
+        <div class="price-emoji">🚗</div>
+        <div class="price-label">Komple Araç Temizliği</div>
+        <div class="price-amount">₺300–₺500</div>
+        <div class="price-note">İç + dış + vakum dahil</div>
+      </div>
+      <div class="price-card" style="opacity: 0; transform: translateY(30px); transition: opacity 0.5s, transform 0.5s, box-shadow 0.25s, border-color 0.25s;">
+        <div class="price-emoji">🏠</div>
+        <div class="price-label">Ev Temizliği</div>
+        <div class="price-amount">₺200–₺600</div>
+        <div class="price-note">İşe ve eve göre fiyatlandırılır</div>
+      </div>
+    </div>
+
+    <div class="discount-banner">
+      <div>
+        <div class="discount-text">🎁 İlk Müşteriye Özel İndirim!</div>
+        <div class="discount-sub">Bizi ilk kez deniyorsanız özel fiyat uyguluyoruz.</div>
+      </div>
+      <a class="btn-dark" href="tel:+905411221440">Hemen Ara →</a>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="why-section" id="neden">
+  <div class="container">
+    <div class="section-label">Neden Biz?</div>
+    <h2 class="section-title">Farkımız <span>nedir?</span></h2>
+    <div class="why-grid">
+      <div class="why-card" style="opacity: 0; transform: translateY(30px); transition: opacity 0.5s, transform 0.5s, box-shadow 0.25s, border-color 0.25s;">
+        <div class="why-icon">💰</div>
+        <div class="why-title">Uygun Fiyat</div>
+        <div class="why-desc">Kaliteli hizmeti bütçenizi zorlamadan sunuyoruz.</div>
+      </div>
+      <div class="why-card" style="opacity: 0; transform: translateY(30px); transition: opacity 0.5s, transform 0.5s, box-shadow 0.25s, border-color 0.25s;">
+        <div class="why-icon">✨</div>
+        <div class="why-title">Titiz Çalışma</div>
+        <div class="why-desc">Her köşeye dikkat ederek temiz ve özenli iş garantisi.</div>
+      </div>
+      <div class="why-card" style="opacity: 0; transform: translateY(30px); transition: opacity 0.5s, transform 0.5s, box-shadow 0.25s, border-color 0.25s;">
+        <div class="why-icon">⚡</div>
+        <div class="why-title">Hızlı Randevu</div>
+        <div class="why-desc">WhatsApp ile dakikalar içinde randevunuzu oluşturun.</div>
+      </div>
+      <div class="why-card" style="opacity: 0; transform: translateY(30px); transition: opacity 0.5s, transform 0.5s, box-shadow 0.25s, border-color 0.25s;">
+        <div class="why-icon">📍</div>
+        <div class="why-title">Yerinde Hizmet</div>
+        <div class="why-desc">Evinize veya iş yerinize geliyoruz, siz hiçbir yere gitmeyin.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AREA -->
+<section class="area-section">
+  <div class="container">
+    <div class="section-label">Hizmet Bölgesi</div>
+    <h2 class="section-title">Nerede <span>hizmet veriyoruz?</span></h2>
+    <p style="color:var(--slate);margin-top:16px;font-size:1rem">Ataşehir ve yakın çevresindeki tüm adreslere geliyoruz.</p>
+    <div class="area-pill">📍 Ataşehir &amp; Yakın Çevre</div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section" id="iletisim">
+  <div class="container">
+    <div class="section-label">İletişim</div>
+    <h2 class="section-title">Hemen <span>ulaşın!</span></h2>
+    <div class="contact-card">
+      <p style="color:rgba(255,255,255,0.5);font-size:.85rem;margin-bottom:12px;text-transform:uppercase;letter-spacing:.1em">Telefon / WhatsApp</p>
+      <a class="phone-number" href="tel:+905411221440">+90 541 122 14 40</a>
+      <p class="contact-hint">Aramak için numaraya tıklayın — sizi hemen karşılayalım.</p>
+      <a class="btn-whatsapp" href="tel:+905411221440">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.58a1 1 0 0 1-.25 1.01l-2.2 2.2z"></path></svg>
+        Hemen Ara
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © 2025 Ataşehir Mobil Temizlik · Tüm hakları saklıdır
+</footer>
+
+<script>
+  // Generate floating bubbles
+  const container = document.getElementById('bubbles');
+  const colors = ['#0ea5e9','#38bdf8','#bae6fd','#ffffff'];
+  for (let i = 0; i < 22; i++) {
+    const b = document.createElement('div');
+    b.classList.add('bubble');
+    const size = 20 + Math.random() * 100;
+    b.style.cssText = `
+      width:${size}px; height:${size}px;
+      left:${Math.random()*100}%;
+      bottom:${-10 - Math.random()*20}%;
+      background:${colors[Math.floor(Math.random()*colors.length)]};
+      animation-duration:${8 + Math.random()*12}s;
+      animation-delay:${Math.random()*10}s;
+    `;
+    container.appendChild(b);
+  }
+
+  // Intersection observer for fade-in
+  const cards = document.querySelectorAll('.service-card, .price-card, .why-card');
+  cards.forEach(c => {
+    c.style.opacity = '0';
+    c.style.transform = 'translateY(30px)';
+    c.style.transition = 'opacity .5s ease, transform .5s ease, box-shadow .25s, border-color .25s';
+  });
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => {
+          e.target.style.opacity = '1';
+          e.target.style.transform = 'translateY(0)';
+        }, 80 * [...cards].indexOf(e.target) % 4 * 60);
+        obs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  cards.forEach(c => obs.observe(c));
+</script>
+
+
+</body></html>
